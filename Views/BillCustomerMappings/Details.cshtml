@@ -1,0 +1,88 @@
+﻿@model BillManagementSystem.Models.BillCustomerMapping
+
+@{
+    ViewData["Title"] = "Bill Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    📄 Bill Details
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-receipt-cutoff"></i> Bill Summary
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row fs-6">
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-person-badge"></i> Customer
+                    </dt>
+                    <dd class="col-sm-8">@Model.Customer?.CustomerName</dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-currency-rupee"></i> Total Amount
+                    </dt>
+                    <dd class="col-sm-8">₹@Model.TotalAmount</dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-cash-stack"></i> Paid Amount
+                    </dt>
+                    <dd class="col-sm-8">₹@Model.PaidAmount</dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-wallet2"></i> Remaining Amount
+                    </dt>
+                    <dd class="col-sm-8">₹@Model.RemainingAmount</dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-calendar-event"></i> Created At
+                    </dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+                </dl>
+            </div>
+
+            @if (Model.BillItems != null && Model.BillItems.Any())
+            {
+                <div class="px-4 pb-4">
+                    <h5 class="fw-semibold text-secondary mt-3 mb-3">
+                        <i class="bi bi-box-seam"></i> Product Items
+                    </h5>
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-warning text-dark">
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Quantity</th>
+                                <th>Selling Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.BillItems)
+                            {
+                                <tr>
+                                    <td>@item.Product?.Name</td>
+                                    <td>@item.SellingQuantity</td>
+                                    <td>₹@item.SellingPrice.ToString("0.00")</td>
+                                    <td>₹@(item.SellingQuantity* item.SellingPrice)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+            <div class="card-footer bg-light d-flex justify-content-between px-4 py-3">
+                <a href="@Url.Action("Index", "BillCustomerMappings")" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <a href="@Url.Action("Edit", "BillCustomerMappings", new { id = Model?.BillId })" class="btn btn-warning text-white fw-semibold shadow-sm">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

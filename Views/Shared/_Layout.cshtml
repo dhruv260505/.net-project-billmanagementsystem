@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Billing System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        .navbar-yellow {
+            background-color: #ffc107;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            height: 56px;
+        }
+
+            .navbar-yellow .navbar-brand,
+            .navbar-yellow .nav-link {
+                color: #212529;
+                font-weight: 600;
+                font-size: 1.1rem; /* Increased */
+            }
+
+                .navbar-yellow .nav-link:hover {
+                    color: #000;
+                    text-decoration: underline;
+                }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #212529;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+            .sidebar h4 {
+                font-weight: bold;
+                margin-bottom: 30px;
+                color: #ffc107;
+            }
+
+            .sidebar a {
+                color: #e9ecef;
+                display: block;
+                padding: 12px 25px;
+                text-decoration: none;
+                transition: background 0.2s, color 0.2s;
+                font-size: 1.05rem; /* Increased */
+                font-weight: 500; /* Slightly bolder */
+            }
+
+                .sidebar a:hover {
+                    background-color: #ffc107;
+                    color: #212529;
+                    font-weight: 500;
+                }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            background-color: #ffffff;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .card {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-yellow navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-calculator"></i> Billing System
+            </a>
+            <div class="ms-auto">
+                <a href="/Account/Logout" class="nav-link">
+                    <i class="bi bi-lock-fill"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Wrapper -->
+    <div class="wrapper" style="margin-top: 56px;">
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+            <h4 class="text-center">🧮 BILLING MENU</h4>
+            <a href="/Products">🛒 Products</a>
+            <a href="/ProductStocks">📦 Product Stock</a>
+            <a href="/Customers">👤 Customers</a>
+            <a href="/Suppliers"> 👤 Suppliers </a>
+            <a href="/BillCustomerMappings">🧾 Customer Bills</a>
+            <a href="/BillProfitSummary"> 📊 Profit Summary </a>
+                
+            
+        </div>
+
+        <!-- Main content -->
+        <div class="main-content">
+            <div class="container-fluid">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

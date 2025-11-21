@@ -1,0 +1,17 @@
+﻿.table tbody tr:hover {
+    background-color: #fff8dc;
+}
+
+.btn-sm {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+}
+
+.hover-row {
+    transition: background-color 0.2s ease-in-out;
+}
+
+.card-header h3 i {
+    margin-right: 8px;
+}

@@ -1,0 +1,74 @@
+﻿@model BillManagementSystem.Models.ProfitSummaryViewModel
+
+@{
+    ViewData["Title"] = "Profit Summary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">💼 Profit Summary Dashboard</h2>
+
+<!-- 🔍 Date Filter Form with Two Buttons -->
+<form method="post" class="row g-3 mb-4 justify-content-center">
+    <div class="col-md-3">
+        <label asp-for="FromDate" class="form-label">From Date</label>
+        <input name="FromDate" id="FromDate" class="form-control" type="date" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ToDate" class="form-label">To Date</label>
+        <input name="ToDate" id="ToDate" class="form-control" type="date" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" formaction="/BillProfitSummary/CalculateCustomerProfit" class="btn btn-success w-100">
+            <i class="bi bi-person-lines-fill"></i> Customer Profit
+        </button>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" formaction="/BillProfitSummary/CalculateProductProfit" class="btn btn-primary w-100">
+            <i class="bi bi-box-seam"></i> Product Profit
+        </button>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" formaction="/BillProfitSummary/ExportPdf" class="btn btn-danger w-100">
+            <i class="bi bi-file-earmark-pdf"></i> Export PDF
+        </button>
+    </div>
+</form>
+
+<!-- 📋 Result Table -->
+@if (Model.CustomerProfits?.Any() == true)
+{
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white fw-bold text-center">
+            📊 Profit Report
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>@(Model.CustomerProfits.Any(x => x.CustomerName != null) ? "Customer" : "Product")</th>
+                        <th>Total Profit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CustomerProfits)
+                    {
+                        <tr>
+                            <td>@(item.CustomerName ?? item.ProductName)</td>
+                            <td>₹@item.TotalProfit.ToString("0.00")</td>
+                        </tr>
+                    }
+                    <tr class="table-success fw-bold">
+                        <td class="text-end">Total Profit:</td>
+                        <td>₹@Model.CustomerProfits.Sum(x => x.TotalProfit).ToString("0.00")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else if (Model.FromDate != null && Model.ToDate != null)
+{
+    <div class="alert alert-warning text-center mt-4">
+        😕 No data found for the selected date range.
+    </div>
+}

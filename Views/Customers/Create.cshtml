@@ -1,0 +1,74 @@
+﻿@model BillManagementSystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Add Customer";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- 🧾 Page Title -->
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    👤 Add New Customer
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-person-lines-fill"></i> Customer Details
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Customers" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                        </div>
+                    }
+
+                    <!-- Customer Name -->
+                    <div class="form-floating mb-4">
+                        <input name="CustomerName" id="CustomerName" class="form-control" placeholder="Customer Name" />
+                        <label asp-for="CustomerName">
+                            <i class="bi bi-person-fill text-warning"></i> Customer Name
+                        </label>
+                        <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-floating mb-4">
+                        <input name="Address" id="Address" class="form-control" placeholder="Address" />
+                        <label asp-for="Address">
+                            <i class="bi bi-geo-alt-fill text-warning"></i> Address
+                        </label>
+                        <span asp-validation-for="Address" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="form-floating mb-4">
+                        <input name="MobileNumber" id="MobileNumber" class="form-control" placeholder="Mobile Number" />
+                        <label asp-for="MobileNumber">
+                            <i class="bi bi-telephone-fill text-warning"></i> Mobile Number
+                        </label>
+                        <span asp-validation-for="MobileNumber" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "Customers")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-warning text-white fw-semibold shadow-sm">
+                            <i class="bi bi-save2"></i> Save Customer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

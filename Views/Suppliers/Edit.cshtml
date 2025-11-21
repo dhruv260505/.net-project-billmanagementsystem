@@ -1,0 +1,64 @@
+﻿@model BillManagementSystem.Models.Supplier
+
+@{
+    ViewData["Title"] = "Edit Supplier";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    ✏️ Edit Customer
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-pencil-square"></i> Supplier Editor
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Suppliers" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                        </div>
+                    }
+
+                    <!-- Supplier Name -->
+                    <div class="form-floating mb-4">
+                        <input name="SupplierName" id="SupplierName" class="form-control" placeholder="SupplierName" value="@Model.SupplierName" />
+                        <label asp-for="SupplierName">
+                            <i class="bi bi-telephone text-primary me-2 align-middle" aria-hidden="true"></i> Supplier Name
+                        </label>
+                        <span asp-validation-for="SupplierName" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Still post the CustomerId as hidden -->
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Mobile Number -->
+                    <div class="form-floating mb-4">
+                        <input name="SupplierMobileNumber" id="SupplierMobileNumber" class="form-control" placeholder="SupplierMobileNumber" value="@Model.SupplierMobileNumber" />
+                        <label asp-for="SupplierMobileNumber">
+                            <i class="bi bi-telephone text-primary me-2 align-middle" aria-hidden="true"></i> Mobile Number
+                        </label>
+                        <span asp-validation-for="SupplierMobileNumber" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "Suppliers")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-warning text-white fw-semibold shadow-sm">
+                            <i class="bi bi-save2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

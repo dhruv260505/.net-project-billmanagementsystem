@@ -1,0 +1,68 @@
+﻿@model BillManagementSystem.Models.Customer
+
+@{
+    ViewData["Title"] = "Customer Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    🧾 Customer Details
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-person-lines-fill"></i> Customer Information
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row fs-6">
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-person-fill"></i> Name
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.CustomerName
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-geo-alt-fill"></i> Address
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.Address
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-telephone-fill"></i> Mobile Number
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.MobileNumber
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-calendar-plus"></i> Created At
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-clock-history"></i> Last Modified
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.LastModifiedAt?.ToString("dd MMM yyyy hh:mm tt")
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="card-footer bg-light d-flex justify-content-between px-4 py-3">
+                <a href="@Url.Action("Index", "Customers")" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <a href="@Url.Action("Edit", "Customers", new { id = Model?.Id })" class="btn btn-warning text-white fw-semibold shadow-sm">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

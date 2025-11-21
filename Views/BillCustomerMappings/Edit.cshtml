@@ -1,0 +1,182 @@
+﻿@model BillManagementSystem.Models.BillEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Bill";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    📝 Edit Customer Bill
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-9">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-receipt"></i> Bill Editor
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="BillCustomerMappings" asp-action="Edit" asp-route-id="@Model.BillId" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="BillId" />
+                    <input type="hidden" asp-for="CustomerId" />
+
+                    <!-- Customer Name -->
+                    <div class="form-floating mb-4">
+                        <input class="form-control" value="@Model.CustomerName" readonly />
+                        <label>Customer Name</label>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="mb-3">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-box-seam"></i> Products</h5>
+                        <table class="table table-bordered table-sm" id="productTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                    <th>
+                                        <button type="button" id="addRow" class="btn btn-success btn-sm">
+                                            <i class="bi bi-plus-circle"></i>
+                                        </button>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.BillProducts.Count; i++)
+                                {
+                                    <tr>
+                                        <td>
+                                            <select name="BillProducts[@i].ProductId" class="form-select product-select" data-product-id="@Model.BillProducts[i].ProductId">
+                                                <option value="@Model.BillProducts[i].ProductId" selected>@Model.BillProducts[i].ProductName</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="number" name="BillProducts[@i].SellingQuantity" class="form-control quantity" value="@Model.BillProducts[i].SellingQuantity" min="1" />
+                                        </td>
+                                        <td>
+                                            <input type="number" name="BillProducts[@i].SellingPrice" class="form-control price" step="0.01" value="@Model.BillProducts[i].SellingPrice" />
+                                        </td>
+                                        <td>
+                                            <input class="form-control row-total" readonly />
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-danger btn-sm removeRow"><i class="bi bi-x-circle"></i></button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Total Amount -->
+                    <div class="form-floating mb-4">
+                        <input name="TotalAmount" id="TotalAmount" class="form-control" placeholder="Total Amount" />
+                        <label asp-for="TotalAmount"><i class="bi bi-cash-coin text-primary"></i> Total Amount</label>
+                        <span asp-validation-for="TotalAmount" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Paid Amount -->
+                    <div class="form-floating mb-4">
+                        <input name="PaidAmount" id="PaidAmount" class="form-control" placeholder="Paid Amount" />
+                        <label asp-for="PaidAmount"><i class="bi bi-credit-card-2-front text-success"></i> Paid Amount</label>
+                        <span asp-validation-for="PaidAmount" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "BillCustomerMappings")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-primary fw-semibold shadow-sm">
+                            <i class="bi bi-save2"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        let rowIndex = @Model.BillProducts.Count;
+
+        $(document).ready(function () {
+            // Add row
+            $('#addRow').click(() => addProductRow());
+
+            // Quantity/Price change event
+            $(document).on('input', '.quantity, .price', function () {
+                updateRowTotal($(this).closest('tr'));
+            });
+
+            // Remove row
+            $(document).on('click', '.removeRow', function () {
+                $(this).closest('tr').remove();
+                updateTotalAmount();
+            });
+
+            function addProductRow() {
+                const rowHtml = `
+                    <tr>
+                        <td><select name="BillProducts[${rowIndex}].ProductId" class="form-select product-select"></select></td>
+                        <td><input type="number" name="BillProducts[${rowIndex}].SellingQuantity" class="form-control quantity" min="1" /></td>
+                        <td><input type="number" name="BillProducts[${rowIndex}].SellingPrice" class="form-control price" step="0.01" /></td>
+                        <td><input class="form-control row-total" readonly /></td>
+                        <td><button type="button" class="btn btn-danger btn-sm removeRow"><i class="bi bi-x-circle"></i></button></td>
+                    </tr>`;
+                $('#productTable tbody').append(rowHtml);
+                loadProductDropdown(rowIndex);
+                rowIndex++;
+            }
+
+            function loadProductDropdown(index) {
+                $(`select[name="BillProducts[${index}].ProductId"]`).select2({
+                    placeholder: "Select product...",
+                    ajax: {
+                        url: '/Products/Search',
+                        dataType: 'json',
+                        delay: 250,
+                        data: params => ({ term: params.term }),
+                        processResults: data => ({
+                            results: data.map(p => ({ id: p.id, text: p.name }))
+                        })
+                    },
+                    minimumInputLength: 0,
+                    width: '100%'
+                });
+            }
+
+            function updateRowTotal(row) {
+                const qty = parseFloat(row.find('.quantity').val()) || 0;
+                const price = parseFloat(row.find('.price').val()) || 0;
+                const total = qty * price;
+                row.find('.row-total').val(total.toFixed(2));
+                updateTotalAmount();
+            }
+
+            function updateTotalAmount() {
+                let sum = 0;
+                $('.row-total').each(function () {
+                    sum += parseFloat($(this).val()) || 0;
+                });
+                $('#TotalAmount').val(sum.toFixed(2));
+            }
+
+            // Initialize dropdowns and totals for existing rows
+            $('#productTable tbody tr').each(function (i, row) {
+                loadProductDropdown(i);
+                updateRowTotal($(row));
+            });
+        });
+    </script>
+}

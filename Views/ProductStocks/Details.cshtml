@@ -1,0 +1,82 @@
+﻿@model BillManagementSystem.Models.ProductStock
+
+@{
+    ViewData["Title"] = "Product Stock Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    🧾 Product Stock Details
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-clipboard-data-fill"></i> Product Stock Summary
+            </div>
+
+            <div class="card-body p-4">
+                <dl class="row fs-6">
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-box"></i> Product
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.Product?.Name
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-stack"></i> Quantity
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.Quantity
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-bar-chart-line"></i> Remaining Quantity
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.RemainingQty
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-currency-rupee"></i> Buying Price
+                    </dt>
+                    <dd class="col-sm-8">
+                        ₹@Model.BuyingPrice
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-calendar-plus"></i> Added Date
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.AddedDate.ToString("dd MMM yyyy hh:mm tt")
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-clock-history"></i> Created At
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.CreatedAt.ToString("dd MMM yyyy hh:mm tt")
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        <i class="bi bi-clock"></i> Last Modified
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Model.LastModifiedAt?.ToString("dd MMM yyyy hh:mm tt")
+                    </dd>
+                </dl>
+            </div>
+
+            <div class="card-footer bg-light d-flex justify-content-between px-4 py-3">
+                <a href="@Url.Action("Index", "ProductStocks")" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+                <a href="@Url.Action("Edit", "ProductStocks", new { id = Model?.Id })" class="btn btn-warning text-white fw-semibold shadow-sm">
+                    <i class="bi bi-pencil-square"></i> Edit
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

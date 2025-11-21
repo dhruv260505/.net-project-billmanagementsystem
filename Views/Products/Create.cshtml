@@ -1,0 +1,60 @@
+﻿@model BillManagementSystem.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    🛒 Add New Product
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-box-seam"></i> Product Details
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Products" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                        </div>
+                    }
+
+                    <!-- Product Name -->
+                    <div class="form-floating mb-4">
+                        <input name="Name" id="Name" class="form-control" placeholder="Product Name" />
+                        <label asp-for="Name"><i class="bi bi-tag-fill text-warning"></i> Product Name</label>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Product Description -->
+                    <div class="form-floating mb-4">
+                        <input name="Description" id="Description" class="form-control" placeholder="Product Description" />
+                        <label asp-for="Description"><i class="bi bi-card-text text-warning"></i> Description</label>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "Products")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-warning text-white fw-semibold shadow-sm">
+                            <i class="bi bi-save2"></i> Save Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

@@ -1,0 +1,69 @@
+﻿@model BillManagementSystem.Models.Supplier
+
+@{
+    ViewData["Title"] = "Add Supplier";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- 🧾 Page Title -->
+<h2 class="text-center fw-bold mb-4" style="color: #ffc107;">
+    👤 Add New Supplier
+</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-warning text-white text-center fs-5 fw-bold rounded-top">
+                <i class="bi bi-person-lines-fill"></i> Supplier Details
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Suppliers" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">
+                            @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+                        </div>
+                    }
+
+                    <!-- Supplier Name -->
+                    <div class="form-floating mb-4">
+                        <input name="SupplierName" id="SupplierName" class="form-control" placeholder="Supplier Name" />
+                        <label asp-for="SupplierName">
+                            <i class="bi bi-person-fill text-warning"></i> Supplier Name
+                        </label>
+                        <span asp-validation-for="SupplierName" class="text-danger small"></span>
+                    </div>
+
+          
+
+                    <!-- Mobile Number -->
+                    <div class="form-floating mb-4">
+                        <input name="SupplierMobileNumber" id="SupplierMobileNumber" class="form-control" placeholder="Mobile Number" />
+                        <label asp-for="SupplierMobileNumber">
+                            <i class="bi bi-telephone-fill text-warning"></i> Mobile Number
+                        </label>
+                        <span asp-validation-for="SupplierMobileNumber" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a href="@Url.Action("Index", "Suppliers")" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-warning text-white fw-semibold shadow-sm">
+                            <i class="bi bi-save2"></i> Save Supplier
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
+
+

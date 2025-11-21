@@ -1,0 +1,118 @@
+﻿@model PaginatedList<BillManagementSystem.Models.ProductStock>
+
+@{
+    ViewData["Title"] = "Product Stocks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- 🔶 Header Section -->
+<div class="rounded shadow-sm mb-4" style="background-color: #ffc107;">
+    <div class="d-flex justify-content-between align-items-center px-4 py-3">
+        <div class="d-flex align-items-center">
+            <i class="bi bi-box-seam fs-3 me-2"></i>
+            <h4 class="mb-0 fw-bold">Product Stocks</h4>
+        </div>
+        <a href="@Url.Action("Create", "ProductStocks")" class="btn btn-dark">
+            <i class="bi bi-plus-lg"></i> Add Product Stock
+        </a>
+    </div>
+</div>
+
+<!-- 🔍 Search Section -->
+<form asp-action="Index" method="get" class="row g-2 align-items-center mb-4">
+    <div class="col-md-8">
+        <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search text-primary"></i></span>
+            <input type="text" name="searchString" class="form-control" placeholder="Search products by name..." value="@ViewBag.CurrentFilter" />
+        </div>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-outline-dark w-100">
+            <i class="bi bi-search"></i> Search
+        </button>
+    </div>
+</form>
+
+<!-- 📦 Products Table -->
+<table class="table table-bordered table-hover shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.First().Product)</th>
+            <th>@Html.DisplayNameFor(model => model.First().Quantity)</th>
+            <th>@Html.DisplayNameFor(model => model.First().RemainingQty)</th>
+            <th>@Html.DisplayNameFor(model => model.First().BuyingPrice)</th>
+            <th>@Html.DisplayNameFor(model => model.First().AddedDate)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Product?.Name</td>
+                <td>@item.Quantity</td>
+                <td>@item.RemainingQty</td>
+                <td>@item.BuyingPrice</td>
+                <td>@item.AddedDate.ToShortDateString()</td>
+                <td>
+                    <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-sm btn-warning me-1" title="Edit">
+                        <i class="bi bi-pencil-fill"></i>
+                    </a>
+                    <a href="@Url.Action("Details", new { id = item.Id })" class="btn btn-sm btn-info me-1" title="Details">
+                        <i class="bi bi-eye-fill"></i>
+                    </a>
+                    <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-sm btn-danger" title="Delete">
+                        <i class="bi bi-trash-fill"></i>
+                    </a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="mt-3 text-muted">Total Products: @Model.Count()</p>
+
+@* --- Pagination Controls --- *@
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        @if (Model.HasPreviousPage)
+        {
+            <li class="page-item">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex - 1)" asp-route-searchString="@ViewBag.SearchString">Previous</a>
+            </li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        }
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            if (i == Model.PageIndex)
+            {
+                <li class="page-item active">
+                    <span class="page-link bg-warning text-dark border-warning">@i</span>
+                </li>
+            }
+            else
+            {
+                <li class="page-item">
+                    <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchString="@ViewBag.SearchString">@i</a>
+                </li>
+            }
+        }
+
+        @if (Model.HasNextPage)
+        {
+            <li class="page-item">
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex + 1)" asp-route-searchString="@ViewBag.SearchString">Next</a>
+            </li>
+        }
+        else
+        {
+            <li class="page-item disabled"><span class="page-link">Next</span></li>
+        }
+    </ul>
+</nav>
+
